@@ -74,13 +74,17 @@ module Stanford
       end
 
       # Values are the contents of:
-      #  all subject subelements except subject/cartographic plus  genre top level element
+      #  all subject subelements except subject/cartographic plus genre top level element
       # @return [Array<String>] values for the subject_all_search Solr field for this document or nil if none
       def subject_all_search
-        topic_search + geographic_search + subject_other_search + subject_other_subvy_search
+        topic_search + geographic_search + subject_other_search + subject_other_subvy_search + top_level_genres
       end
 
       protected #----------------------------------------------------------
+
+      def top_level_genres
+        term_values(:genre) || []
+      end
 
       # convenience method for subject/name/namePart values (to avoid parsing the mods for the same thing multiple times)
       def subject_names

@@ -238,6 +238,9 @@ describe "Subject fields (searchworks.rb)" do
         @smods_rec.from_str(@ng_mods_no_subject.to_s)
         expect(@smods_rec.subject_all_search).to eq []
       end
+      it "should contain top level <genre> element data" do
+        expect(@smods_rec.subject_all_search).to include(@genre)
+      end
       it "should not contain cartographic sub element" do
         expect(@smods_rec.subject_all_search).not_to include(@cart_coord)
       end
